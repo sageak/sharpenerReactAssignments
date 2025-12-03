@@ -1,6 +1,6 @@
+import Expenses from "./components/Expenses";
 
 
-import ExpenseItem from "./components/ExpenseItem";
 
 function App() {
  
@@ -13,23 +13,17 @@ function App() {
   return (
     <div>
       <h1>My Expense Tracker</h1>
-      {expenses.map((expense)=>(
-        <ExpenseItem
-        key={expense.id}
-        date={expense.date}
-        title={expense.title}
-        price={expense.price}
-        location={expense.location}
-        />
+      <Expenses items={expenses} />
+      
 
-      ))}
+     </div>
 
       
 
       
       
 
-    </div>
+    
   );
 }
 
