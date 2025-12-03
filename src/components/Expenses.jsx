@@ -1,8 +1,9 @@
 import "./Expenses.css"
 import ExpenseItem from "./ExpenseItem";
+import Card from "./Card";
 function Expenses(props){
     return(
-      <div>
+      <Card className="expenses">
       {props.items.map((expense) => (
         <ExpenseItem
           key={expense.id}
@@ -12,7 +13,7 @@ function Expenses(props){
           location={expense.location}
         />
       ))}
-    </div>
+    </Card>
     )
   
 }
