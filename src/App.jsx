@@ -1,5 +1,6 @@
 import React from "react";
 import Expenses from "./components/Expenses/Expenses";
+import NewExpense from "./components/NewExpenses/NewExpense";
 
 
 
@@ -14,6 +15,8 @@ const App=()=> {
   return (
     <div>
       <h1>My Expense Tracker</h1>
+      <NewExpense />
+
       <Expenses items={expenses} />
       
 
