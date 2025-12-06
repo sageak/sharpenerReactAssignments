@@ -11,7 +11,7 @@ const Expenses=(props)=>{
           date={expense.date}
           title={expense.title}
           price={expense.price}
-          location={expense.location}
+        //  location={expense.location}
         />
       ))}
     </Card>
