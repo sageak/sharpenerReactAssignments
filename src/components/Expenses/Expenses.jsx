@@ -12,18 +12,39 @@ const Expenses=(props)=>{
   const filteredExpenses=props.items.filter(expense=>{
     return expense.date.getFullYear().toString()===filteredYear;
   })
-    return(
-      <Card className="expenses">
-        <ExpensesFilter selected={filteredYear} onChangeFilter={changeFilterHandler}/>
-      {filteredExpenses.map((expense) => (
-        <ExpenseItem
+    let expensesContent=<p>No expenses found</p>
+
+    if(filteredExpenses.length>0){
+      expensesContent=filteredExpenses.map((expense)=>{
+        return(
+          <>
+          <ExpenseItem
           key={expense.id}
           date={expense.date}
           title={expense.title}
           price={expense.price}
-        //  location={expense.location}
-        />
-      ))}
+          />
+          
+          {filteredExpenses.length===1 && <p>Only one expense.Please add more</p>}
+          
+          
+          </>
+        )
+
+      })
+      
+    }
+
+  
+    return(
+      <Card className="expenses">
+        <ExpensesFilter selected={filteredYear} onChangeFilter={changeFilterHandler}/>
+      
+        
+        
+      
+      {expensesContent}
+
     </Card>
     )
   
