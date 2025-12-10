@@ -20,6 +20,8 @@ const ExpenseForm=(props)=>{
         setEnteredDate('');
     }
 
+    
+
     const titleChangeHandler=(event)=>{
     setEnteredTitle(event.target.value);
     
@@ -54,6 +56,9 @@ const dateChangeHandler=(event)=>{
 
 
                 <div className="new-expense__actions">
+                    <button type="button" onClick={()=>{
+        props.onCancel();
+    }}>Cancel</button>
                     <button type="submit">Add Expense</button>
 
                 </div>
